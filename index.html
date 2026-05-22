@@ -1,0 +1,1334 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>UpskillLanka - Career Guide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+
+  <!-- Imported DynaPuff for playful, premium brand elements and Plus Jakarta Sans for ultra-readable body text -->
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --bg:       #07080f;
+      --surf:     #0f1018;
+      --surf2:    #181921;
+      --border:   rgba(255,255,255,0.08);
+      --green:    #00e5a0;
+      --purple:   #a855f7;
+      --amber:    #fbbf24;
+      --blue:     #60a5fa;
+      --text:     #eeeef5;
+      --muted:    #696980;
+      --header-bg: rgba(7,8,15,.88);
+
+      /* Replaced 'Chelsea Market' with 'DynaPuff' */
+      --font-display: 'DynaPuff', 'Segoe UI', system-ui, sans-serif;
+      --font-body:    'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    /* ── LIGHT MODE TOKENS ──────────────────────────────────── */
+    :root.light {
+      --bg:       #f0f2f8;
+      --surf:     #ffffff;
+      --surf2:    #e8eaf2;
+      --border:   rgba(0,0,0,0.09);
+      --green:    #00a371;
+      --purple:   #8b35e8;
+      --amber:    #d4920a;
+      --blue:     #2a80e8;
+      --text:     #0e0f1a;
+      --muted:    #7a7a9a;
+      --header-bg: rgba(240,242,248,.92);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      transition: background .3s ease, color .3s ease;
+    }
+
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      top: -25%; left: -15%;
+      width: 65vmax; height: 65vmax;
+      background: radial-gradient(circle, rgba(168,85,247,.07) 0%, transparent 65%);
+    }
+    body::after {
+      bottom: -20%; right: -10%;
+      width: 50vmax; height: 50vmax;
+      background: radial-gradient(circle, rgba(0,229,160,.06) 0%, transparent 65%);
+    }
+
+    /* light mode glows */
+    :root.light body::before {
+      background: radial-gradient(circle, rgba(139,53,232,.05) 0%, transparent 65%);
+    }
+    :root.light body::after {
+      background: radial-gradient(circle, rgba(0,163,113,.05) 0%, transparent 65%);
+    }
+
+    /* ── THEME TOGGLE ───────────────────────────────────────── */
+    .theme-toggle {
+      width: 44px; height: 24px;
+      background: var(--surf2);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: background .3s ease, border-color .3s ease;
+      padding: 0;
+      outline: none;
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+    .theme-toggle-thumb {
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: transform .3s cubic-bezier(.4,0,.2,1), background .3s ease;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; line-height: 1;
+    }
+    :root.light .theme-toggle-thumb {
+      transform: translateX(20px);
+      background: var(--amber);
+    }
+    :root:not(.light) .theme-toggle-thumb {
+      transform: translateX(0);
+      background: #5b5b80;
+    }
+
+    section { position: relative; z-index: 1; }
+    .hidden { display: none !important; }
+
+    header {
+      position: sticky; top: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px;
+      background: var(--header-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 500; font-size: 21px; letter-spacing: -0.3px;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      transition: color .3s ease;
+    }
+    
+    .logo-container {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: var(--surf2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      transition: all .3s ease;
+    }
+    .logo:hover .logo-container {
+      transform: scale(1.05);
+      border-color: var(--green);
+    }
+
+    #authArea { display: flex; gap: 8px; }
+
+    .btn {
+      padding: 8px 16px; border-radius: 8px; border: none;
+      font-family: var(--font-body); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all .2s ease; white-space: nowrap;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,.2); color: var(--text); }
+    .btn-solid {
+      background: linear-gradient(135deg, var(--green), #00c880);
+      color: #000; font-weight: 700;
+    }
+    .btn-solid:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0,229,160,.28); }
+
+    #home {
+      min-height: calc(100svh - 58px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 48px 20px 60px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(168,85,247,.13);
+      border: 1px solid rgba(168,85,247,.28);
+      color: #c084fc;
+      padding: 5px 14px; border-radius: 50px;
+      font-size: 12px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase;
+      margin-bottom: 26px;
+      animation: up .6s ease both;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 7vw, 66px);
+      font-weight: 500; line-height: 1.15; letter-spacing: -0.8px;
+      max-width: 720px; margin-bottom: 18px;
+      animation: up .6s .08s ease both;
+    }
+    .hero-h1 .grad {
+      background: linear-gradient(120deg, var(--green) 0%, var(--purple) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      color: var(--muted); font-size: 16px; max-width: 420px;
+      line-height: 1.65; margin-bottom: 44px;
+      animation: up .6s .16s ease both;
+    }
+
+    .home-cards {
+      display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+      animation: up .6s .24s ease both;
+    }
+
+    .home-card {
+      width: 230px; padding: 26px 22px;
+      background: var(--surf); border: 1px solid var(--border);
+      border-radius: 20px; cursor: pointer;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+      text-align: left; position: relative; overflow: hidden;
+    }
+    .home-card::after {
+      content: ''; position: absolute; inset: 0; border-radius: 20px;
+      opacity: 0; transition: opacity .28s ease;
+    }
+    .home-card.g::after { background: radial-gradient(circle at 0% 0%, rgba(0,229,160,.1), transparent 55%); }
+    .home-card.p::after { background: radial-gradient(circle at 0% 0%, rgba(168,85,247,.1), transparent 55%); }
+    .home-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.13); }
+    .home-card:hover::after { opacity: 1; }
+    .home-card.g:hover { box-shadow: 0 20px 44px rgba(0,229,160,.12); }
+    .home-card.p:hover { box-shadow: 0 20px 44px rgba(168,85,247,.12); }
+
+    .hc-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 14px; position: relative; z-index: 1;
+    }
+    .hc-icon.g { background: rgba(0,229,160,.13); }
+    .hc-icon.p { background: rgba(168,85,247,.13); }
+
+    .home-card h3 {
+      font-family: var(--font-display);
+      font-size: 19px; font-weight: 500; margin-bottom: 6px;
+      position: relative; z-index: 1;
+    }
+    .home-card p {
+      color: var(--muted); font-size: 13px; line-height: 1.5;
+      margin-bottom: 18px; position: relative; z-index: 1;
+    }
+    .hc-cta {
+      font-size: 13px; font-weight: 700; position: relative; z-index: 1;
+    }
+    .home-card.g .hc-cta { color: var(--green); }
+    .home-card.p .hc-cta { color: var(--purple); }
+
+    .sub-nav {
+      display: flex; align-items: center; gap: 6px;
+      padding: 20px 24px 0;
+      max-width: 1120px; margin: 0 auto;
+    }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: none; border: none;
+      color: var(--muted); font-family: var(--font-body);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: color .2s;
+    }
+    .back-btn:hover { color: var(--text); }
+    .crumb { color: var(--muted); font-size: 13px; }
+    .crumb b { color: var(--text); font-weight: 600; }
+
+    .ph {
+      padding: 28px 24px 20px;
+      max-width: 1120px; margin: 0 auto;
+    }
+    .ph h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.5vw, 40px);
+      font-weight: 500; letter-spacing: -0.3px; margin-bottom: 5px;
+    }
+    .ph p { color: var(--muted); font-size: 14px; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      padding: 4px 24px 52px;
+      max-width: 1120px; margin: 0 auto;
+    }
+
+    .cc {
+      background: var(--surf); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      animation: up .45s ease both;
+    }
+    .cc:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,.13);
+      box-shadow: 0 16px 36px rgba(0,0,0,.35);
+    }
+    .cc-emoji { font-size: 30px; margin-bottom: 12px; line-height: 1; }
+    .cc h3 {
+      font-family: var(--font-display);
+      font-size: 16px; font-weight: 500; margin-bottom: 5px;
+    }
+    .cc p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .cc-foot {
+      margin-top: 14px; padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .tag {
+      font-size: 10px; font-weight: 700; letter-spacing: .5px;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 50px;
+    }
+    .tg { background: rgba(0,229,160,.11); color: var(--green); }
+    .tp { background: rgba(168,85,247,.11); color: #c084fc; }
+    .ta { background: rgba(251,191,36,.11); color: var(--amber); }
+    .tb { background: rgba(96,165,250,.11); color: var(--blue); }
+    :root.light .tp { color: var(--purple); }
+
+    .arr {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: var(--surf2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 13px;
+      transition: all .2s;
+    }
+    .cc:hover .arr { background: rgba(255,255,255,.1); color: var(--text); transform: translate(2px,-2px); }
+
+    #detail { padding-bottom: 52px; }
+    #detailBox {
+      background: var(--surf); border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px;
+      margin: 16px 24px 0;
+      max-width: 820px;
+      animation: up .4s ease;
+    }
+    .di-emoji { font-size: 44px; margin-bottom: 18px; line-height: 1; }
+    #detailBox h2 {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 500; letter-spacing: -0.3px; margin-bottom: 6px;
+    }
+    .di-desc { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
+    .di-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 540px) { .di-grid { grid-template-columns: 1fr; } }
+    .di-block {
+      background: var(--surf2); border-radius: 14px; padding: 18px;
+    }
+    .di-label {
+      font-size: 10px; font-weight: 700; letter-spacing: .8px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+    }
+    .di-val { font-size: 14px; line-height: 1.65; color: var(--text); }
+
+    #dashboard {
+      padding: 36px 24px 52px;
+      max-width: 920px; margin: 0 auto;
+    }
+    #dashboard > h2 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 500; margin-bottom: 22px;
+    }
+    .profile-card {
+      background: var(--surf); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px;
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 20px;
+    }
+    .avatar {
+      width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--green), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 500; font-size: 20px; color: #000;
+    }
+    .pi h3 {
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 500;
+    }
+    .pi p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+    .ex-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .ex-btn {
+      flex: 1; min-width: 180px;
+      background: var(--surf); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; transition: all .25s ease;
+    }
+    .ex-btn span:first-child {
+      font-family: var(--font-display); font-weight: 500; font-size: 15px;
+    }
+    .ex-btn.g:hover { border-color: rgba(0,229,160,.3); box-shadow: 0 10px 24px rgba(0,229,160,.09); transform: translateY(-3px); }
+    .ex-btn.p:hover { border-color: rgba(168,85,247,.3); box-shadow: 0 10px 24px rgba(168,85,247,.09); transform: translateY(-3px); }
+
+    #login {
+      min-height: calc(100svh - 58px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      background: var(--surf); border: 1px solid var(--border);
+      border-radius: 22px; padding: 36px 32px;
+      width: 100%; max-width: 370px;
+      animation: up .45s ease;
+    }
+    .login-card h2 {
+      font-family: var(--font-display);
+      font-size: 26px; font-weight: 500; margin-bottom: 4px;
+    }
+    .login-card .sub { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
+    .igrp { margin-bottom: 14px; }
+    .igrp label {
+      display: block; font-size: 12px; font-weight: 600;
+      color: var(--muted); margin-bottom: 5px; letter-spacing: .3px;
+    }
+    .igrp input {
+      width: 100%; background: var(--surf2);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 14px;
+      color: var(--text); font-family: var(--font-body); font-size: 14px;
+      outline: none; transition: border-color .2s;
+      -webkit-appearance: none;
+    }
+    .igrp input:focus { border-color: rgba(0,229,160,.45); }
+    .igrp input::placeholder { color: var(--muted); }
+    .login-btn {
+      width: 100%; margin-top: 6px; padding: 13px;
+      background: linear-gradient(135deg, var(--green), #00c880);
+      color: #000; border: none; border-radius: 10px;
+      font-family: var(--font-display); font-weight: 500; font-size: 15px;
+      cursor: pointer; transition: all .2s ease;
+    }
+    .login-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,229,160,.28); }
+
+    @keyframes up {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 12px 16px; }
+      .logo { font-size: 18px; }
+      .logo-container { width: 32px; height: 32px; border-radius: 8px; }
+      .logo-svg { width: 20px; height: 20px; }
+      .hero-h1 { letter-spacing: -0.8px; }
+      .hero-sub { font-size: 15px; }
+      .home-cards { flex-direction: column; align-items: stretch; width: 100%; max-width: 340px; }
+      .home-card  { width: 100%; }
+      .card-grid { padding: 4px 16px 44px; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .cc { padding: 16px 14px; }
+      .cc-emoji { font-size: 26px; }
+      .cc h3 { font-size: 14px; }
+      .cc p  { font-size: 12px; }
+      .ph { padding: 22px 16px 14px; }
+      .sub-nav { padding: 16px 16px 0; }
+      #detailBox { padding: 22px 18px; margin: 14px 16px 0; }
+      #dashboard { padding: 24px 16px 44px; }
+      .ex-row { flex-direction: column; }
+      .ex-btn { min-width: 0; }
+      .login-card { padding: 28px 20px; }
+      #authArea .btn-outline { display: none; }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      .card-grid { grid-template-columns: 1fr 1fr; gap: 12px; padding: 4px 20px 48px; }
+    }
+
+    * { -webkit-tap-highlight-color: transparent; }
+
+    /* ── LIGHT MODE OVERRIDES ───────────────────────────────── */
+    :root.light .btn-outline {
+      color: var(--muted);
+    }
+    :root.light .btn-outline:hover { color: var(--text); }
+    :root.light .back-btn { color: var(--muted); }
+    :root.light .back-btn:hover { color: var(--text); }
+    :root.light .ql-header { color: var(--text); }
+    :root.light .ql-header:hover { background: rgba(0,0,0,.04); }
+    :root.light .pill { background: rgba(139,53,232,.1); border-color: rgba(139,53,232,.22); }
+    :root.light .logo { color: var(--text); }
+    :root.light body { background: var(--bg); }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      padding: 4px 24px 52px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    @media (max-width: 480px) {
+      .cat-grid { grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 16px 44px; }
+    }
+
+    .cat-btn {
+      background: var(--surf);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      animation: up .45s ease both;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cat-btn:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,.13);
+      box-shadow: 0 16px 36px rgba(0,0,0,.35);
+    }
+    .cat-btn-icon { font-size: 28px; line-height: 1; }
+    .cat-btn-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--text);
+    }
+    .cat-btn-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    .cat-btn.af:hover { border-color: rgba(0,229,160,.3); box-shadow: 0 16px 36px rgba(0,229,160,.1); }
+    .cat-btn.biz:hover { border-color: rgba(168,85,247,.3); box-shadow: 0 16px 36px rgba(168,85,247,.1); }
+    .cat-btn.itc:hover { border-color: rgba(96,165,250,.3); box-shadow: 0 16px 36px rgba(96,165,250,.1); }
+    .cat-btn.bank:hover { border-color: rgba(251,191,36,.3); box-shadow: 0 16px 36px rgba(251,191,36,.1); }
+
+    .cat-btn.soon { opacity: .55; cursor: default; }
+    .cat-btn.soon:hover { transform: none; box-shadow: none; border-color: var(--border); }
+    .soon-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: .5px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 50px;
+      background: rgba(255,255,255,.07); color: var(--muted);
+      width: fit-content;
+    }
+
+    .ql-page { padding: 0 24px 52px; max-width: 900px; margin: 0 auto; }
+    @media (max-width: 480px) { .ql-page { padding: 0 16px 44px; } }
+
+    .ql-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .ql-item {
+      background: var(--surf);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      animation: up .4s ease both;
+    }
+
+    .ql-header {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px;
+      background: none; border: none;
+      color: var(--text); font-family: var(--font-body);
+      cursor: pointer; gap: 12px; text-align: left;
+      transition: background .2s;
+    }
+    .ql-header:hover { background: rgba(255,255,255,.04); }
+
+    .ql-left { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+    .ql-name { font-size: 15px; font-weight: 700; }
+    .ql-full { font-size: 12px; color: var(--muted); }
+
+    .ql-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .ql-origin {
+      font-size: 11px; font-weight: 600;
+      padding: 3px 10px; border-radius: 50px;
+    }
+    .ql-origin.global, .ql-origin.academic { background: rgba(96,165,250,.12); color: var(--blue); }
+    .ql-origin.local, .ql-origin.state { background: rgba(0,229,160,.11);  color: var(--green); }
+    .ql-origin.chartered { background: rgba(168,85,247,.11); color: #c084fc; }
+
+    .ql-chevron {
+      font-size: 18px; color: var(--muted);
+      transition: transform .25s ease; line-height: 1; flex-shrink: 0;
+    }
+
+    .ql-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height .38s ease;
+    }
+    .ql-body.open { max-height: 400px; }
+
+    .ql-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; padding: 0 18px 18px;
+    }
+    @media (max-width: 540px) {
+      .ql-inner { grid-template-columns: 1fr; }
+      .ql-full  { display: none; }
+    }
+
+    .ql-cell-label {
+      font-size: 10px; font-weight: 700; letter-spacing: .7px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+    }
+    .ql-cell-val {
+      font-size: 13px; line-height: 1.65; color: var(--text);
+      background: var(--surf2); border-radius: 10px; padding: 12px 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="goHome()" title="Go to home">
+    <div class="logo-container">
+      <svg class="logo-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;">
+        <defs>
+          <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--green)" />
+            <stop offset="100%" stop-color="var(--purple)" />
+          </linearGradient>
+        </defs>
+        <path d="M6 24C6 24 10 12 20 12" stroke="url(#logoGrad)" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M14 12H20V18" stroke="url(#logoGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M26 6L24 8L26 10L28 8L26 6Z" fill="url(#logoGrad)"/>
+      </svg>
+    </div>
+    UpskillLanka
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+      <div class="theme-toggle-thumb" id="themeThumb">🌙</div>
+    </button>
+    <div id="authArea"></div>
+  </div>
+</header>
+
+<section id="home">
+  <div class="pill">✦ Sri Lanka's Career Guide</div>
+  <h1 class="hero-h1">Find your <span class="grad">perfect path</span> after exams</h1>
+  <p class="hero-sub">Explore career options tailored for Sri Lankan students after O/Levels and A/Levels</p>
+
+  <div class="home-cards">
+    <div class="home-card g" onclick="showPage('ol')">
+      <div class="hc-icon g">🎓</div>
+      <h3>After O/L</h3>
+      <p>Courses, vocational training &amp; streams after O/Level exams</p>
+      <div class="hc-cta">Explore options →</div>
+    </div>
+    <div class="home-card p" onclick="showPage('al')">
+      <div class="hc-icon p">🚀</div>
+      <h3>After A/L</h3>
+      <p>University degrees, certifications &amp; professional careers</p>
+      <div class="hc-cta">Explore options →</div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" class="hidden">
+  <h2>Welcome back 👋</h2>
+  <div id="userBox"></div>
+  <div class="ex-row">
+    <button class="ex-btn g" onclick="showPage('ol')">
+      <span>After O/L Paths</span><span style="color:var(--green)">→</span>
+    </button>
+    <button class="ex-btn p" onclick="showPage('al')">
+      <span>After A/L Paths</span><span style="color:var(--purple)">→</span>
+    </button>
+  </div>
+</section>
+
+<section id="ol" class="hidden">
+  <div class="sub-nav">
+    <button class="back-btn" onclick="showPage('back')">← Back</button>
+    <span class="crumb">/ <b>After O/L</b></span>
+  </div>
+  <div class="ph">
+    <h2>After O/Level</h2>
+    <p>Choose a path that matches your interests and goals</p>
+  </div>
+  <div id="olGrid" class="card-grid"></div>
+</section>
+
+<section id="al" class="hidden">
+  <div class="sub-nav">
+    <button class="back-btn" onclick="showPage('back')">← Back</button>
+    <span class="crumb">/ <b>After A/L</b></span>
+  </div>
+  <div class="ph">
+    <h2>After A/Level</h2>
+    <p>Take the next big step in your academic journey</p>
+  </div>
+  <div id="alGrid" class="card-grid"></div>
+</section>
+
+<section id="detail" class="hidden">
+  <div class="sub-nav">
+    <button class="back-btn" onclick="showPage('back')">← Back</button>
+  </div>
+  <div id="detailBox"></div>
+</section>
+
+<section id="commerce" class="hidden">
+  <div class="sub-nav">
+    <button class="back-btn" onclick="showPage('back')">← Back</button>
+    <span class="crumb">/ <b>After O/L</b> / <b>Commerce Stream</b></span>
+  </div>
+  <div class="ph">
+    <h2>Commerce Stream</h2>
+    <p>Select a course category to explore your options</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-btn af" onclick="showPage('commerce-af')">
+      <div class="cat-btn-icon">💰</div>
+      <div class="cat-btn-title">Accounting &amp; Finance Courses</div>
+      <div class="cat-btn-sub">AAT, ACCA, CIMA, CMA &amp; more</div>
+    </div>
+    <div class="cat-btn biz" onclick="showPage('commerce-biz')">
+      <div class="cat-btn-icon">📈</div>
+      <div class="cat-btn-title">Business Courses</div>
+      <div class="cat-btn-sub">Management, Marketing &amp; Entrepreneurship</div>
+    </div>
+    <div class="cat-btn itc" onclick="showPage('commerce-itc')">
+      <div class="cat-btn-icon">💻</div>
+      <div class="cat-btn-title">IT + Commerce Courses</div>
+      <div class="cat-btn-sub">Digital Business, E-Commerce &amp; Fintech Pathways</div>
+    </div>
+    <div class="cat-btn bank" onclick="showPage('commerce-bo')">
+      <div class="cat-btn-icon">🏦</div>
+      <div class="cat-btn-title">Banking &amp; Office</div>
+      <div class="cat-btn-sub">Banking, Admin &amp; Office Management</div>
+    </div>
+  </div>
+</section>
+
+<section id="commerce-af" class="hidden">
+  <div class="sub-nav">
+    <button class="back-btn" onclick="showPage('back')">← Back</button>
+    <span class="crumb">/ <b>Commerce</b> / <b>Accounting &amp; Finance</b></span>
+  </div>
+  <div class="ph">
+    <h2>Accounting &amp; Finance Courses</h2>
+    <p>Professional qualifications you can start right after O/Levels</p>
+  </div>
+  <div class="ql-page">
+    <div class="ql-list" id="afList"></div>
+  </div>
+</section>
+
+<section id="commerce-biz" class="hidden">
+  <div class="sub-nav">
+    <button class="back-btn" onclick="showPage('back')">← Back</button>
+    <span class="crumb">/ <b>Commerce</b> / <b>Business Courses</b></span>
+  </div>
+  <div class="ph">
+    <h2>Business Courses</h2>
+    <p>Management, marketing, and HR qualification pathways right after O/Levels</p>
+  </div>
+  <div class="ql-page">
+    <div class="ql-list" id="bizList"></div>
+  </div>
+</section>
+
+<section id="commerce-itc" class="hidden">
+  <div class="sub-nav">
+    <button class="back-btn" onclick="showPage('back')">← Back</button>
+    <span class="crumb">/ <b>Commerce</b> / <b>IT + Commerce Courses</b></span>
+  </div>
+  <div class="ph">
+    <h2>IT + Commerce Courses</h2>
+    <p>Modern tech and digital business credentials you can begin after O/Levels</p>
+  </div>
+  <div class="ql-page">
+    <div class="ql-list" id="itcList"></div>
+  </div>
+</section>
+
+<section id="commerce-bo" class="hidden">
+  <div class="sub-nav">
+    <button class="back-btn" onclick="showPage('back')">← Back</button>
+    <span class="crumb">/ <b>Commerce</b> / <b>Banking &amp; Office</b></span>
+  </div>
+  <div class="ph">
+    <h2>Banking &amp; Office Courses</h2>
+    <p>Professional banking and administrative qualifications right after O/Levels</p>
+  </div>
+  <div class="ql-page">
+    <div class="ql-list" id="boList"></div>
+  </div>
+</section>
+
+<section id="login" class="hidden">
+  <div class="login-card">
+    <h2>Welcome back</h2>
+    <p class="sub">Sign in to track your career exploration</p>
+    <div class="igrp">
+      <label>NAME</label>
+      <input id="uname" placeholder="Your name" autocomplete="name"/>
+    </div>
+    <div class="igrp">
+      <label>EMAIL</label>
+      <input id="uemail" type="email" placeholder="you@example.com" autocomplete="email"/>
+    </div>
+    <button class="login-btn" onclick="login()">Continue →</button>
+  </div>
+</section>
+
+<script>
+// ── THEME TOGGLE ──────────────────────────────────────────
+(function() {
+  const saved = localStorage.getItem('ds_theme');
+  if (saved === 'light') document.documentElement.classList.add('light');
+})();
+
+function toggleTheme() {
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('ds_theme', isLight ? 'light' : 'dark');
+  const thumb = document.getElementById('themeThumb');
+  if (thumb) thumb.textContent = isLight ? '☀️' : '🌙';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.addEventListener('click', toggleTheme);
+  const thumb = document.getElementById('themeThumb');
+  if (thumb) thumb.textContent = document.documentElement.classList.contains('light') ? '☀️' : '🌙';
+});
+// ──────────────────────────────────────────────────────────
+
+const olData = {
+  it: {
+    emoji:"💻", title:"IT & Technology",
+    desc:"Web dev, design, programming & networking",
+    tag:"tg", tagText:"High Demand",
+    cause:"Best if you enjoy technology, logical thinking, and solving problems with code.",
+    benefit:"High-demand jobs, freelancing, remote work worldwide & competitive salaries."
+  },
+  languages: {
+    emoji:"🌐", title:"Languages",
+    desc:"English, Japanese, Korean, French",
+    tag:"tb", tagText:"Global",
+    cause:"Perfect if you enjoy communication, cultural exchange, and global opportunities.",
+    benefit:"Work abroad, tourism, translation jobs & international business roles."
+  },
+  nvq: {
+    emoji:"🔧", title:"NVQ Training",
+    desc:"Vocational skill development programs",
+    tag:"ta", tagText:"Practical",
+    cause:"Great if you want hands-on practical education and a fast path to employment.",
+    benefit:"Quick job entry, trade skills, entrepreneurship & government certification."
+  },
+  commerce: {
+    emoji:"📊", title:"Commerce Stream",
+    desc:"Accounting, Business & Economics",
+    tag:"tp", tagText:"Business",
+    cause:"Ideal if you're interested in business, finance, and management careers.",
+    benefit:"Banking, accounting, management careers & a strong A/L foundation."
+  }
+};
+
+const alData = {
+  uni: {
+    emoji:"🏛️", title:"University Degrees",
+    desc:"Local & foreign universities",
+    tag:"tg", tagText:"Academic",
+    cause:"Best for deep specialisation, professional qualifications & long-term prospects.",
+    benefit:"Professional careers, high salary potential, research & global recognition."
+  },
+  jobs: {
+    emoji:"💼", title:"Jobs & Careers",
+    desc:"Government & private sector roles",
+    tag:"ta", tagText:"Immediate",
+    cause:"Great if you want to start earning and gaining real-world experience right away.",
+    benefit:"Financial independence, career growth, networking & practical experience."
+  },
+  professional: {
+    emoji:"📜", title:"Professional Courses",
+    desc:"CIMA, ACCA, CIM, AAT & more",
+    tag:"tb", tagText:"Certified",
+    cause:"Ideal for globally recognised qualifications in finance, marketing or management.",
+    benefit:"Internationally recognised credentials, high earning potential & flexible study."
+  }
+};
+
+let user = (() => { try { return JSON.parse(localStorage.getItem("cpf_user")); } catch(e){ return null; } })();
+let lastPage = "home";
+
+function renderCards(data, gridId) {
+  const el = document.getElementById(gridId);
+  el.innerHTML = Object.entries(data).map(([key, d], i) => {
+    const dest = key === 'commerce' ? "showPage('commerce')" : `openDetail('${gridId.replace('Grid','')}','${key}')`;
+    return `
+      <div class="cc" onclick="${dest}" style="animation-delay:${i*0.06}s">
+        <div class="cc-emoji">${d.emoji}</div>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <div class="cc-foot">
+          <span class="tag ${d.tag}">${d.tagText}</span>
+          <div class="arr">→</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+const afData = [
+  {
+    name: "AAT Sri Lanka",
+    full: "Association of Accounting Technicians",
+    origin: "Local Professional",
+    focus: "Financial Accounting & Practical Bookkeeping",
+    why: "Ultimate foundation; gives exemptions in CA, ACCA, CIMA. Builds strong accounting fundamentals and improves employability even at entry-level finance roles."
+  },
+  {
+    name: "ACCA FIA",
+    full: "Association of Chartered Certified Accountants – Foundation",
+    origin: "Global (UK)",
+    focus: "Financial & Management Accounting",
+    why: "Fast-track entry to ACCA without A/Ls; ~6 months duration. Internationally recognised, allows quick progression into global job markets."
+  },
+  {
+    name: "CIMA Certificate",
+    full: "Chartered Institute of Management Accountants",
+    origin: "Global (UK)",
+    focus: "Management Accounting & Business Strategy",
+    why: "Ideal for business strategy and management-focused careers. Develops analytical and decision-making skills for corporate management and higher studies."
+  },
+  {
+    name: "CMA Sri Lanka",
+    full: "Institute of Certified Management Accountants Sri Lanka",
+    origin: "Local Professional",
+    focus: "Cost & Management Accounting",
+    why: "Affordable local path focused on corporate and manufacturing accounting. Cost-effective pathway into management roles in private and public sector."
+  },
+  {
+    name: "IBSL Diplomas",
+    full: "Institute of Bankers of Sri Lanka",
+    origin: "Local Professional",
+    focus: "Banking, Finance & Risk",
+    why: "Best for early entry into banking sector careers. Gives a strong foundation for financial services and helps students enter the industry at an early stage."
+  }
+];
+
+function renderAfList() {
+  const el = document.getElementById('afList');
+  el.innerHTML = afData.map((q, i) => `
+    <div class="ql-item" style="animation-delay:${i*0.07}s">
+      <button class="ql-header" onclick="toggleAf(${i})">
+        <div class="ql-left">
+          <span class="ql-name">${q.name}</span>
+          <span class="ql-full">${q.full}</span>
+        </div>
+        <div class="ql-right">
+          <span class="ql-origin ${q.origin.includes('Global') ? 'global' : 'local'}">${q.origin}</span>
+          <span class="ql-chevron" id="afchev-${i}">▾</span>
+        </div>
+      </button>
+      <div class="ql-body" id="afbody-${i}">
+        <div class="ql-inner">
+          <div>
+            <div class="ql-cell-label">Focus Area</div>
+            <div class="ql-cell-val">${q.focus}</div>
+          </div>
+          <div>
+            <div class="ql-cell-label">Why it's great after O/L</div>
+            <div class="ql-cell-val">${q.why}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleAf(i) {
+  const body = document.getElementById(`afbody-${i}`);
+  const chev = document.getElementById(`afchev-${i}`);
+  const open = body.classList.toggle('open');
+  chev.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+const bizData = [
+  {
+    name: "University Foundation in Business",
+    full: "Academic / University Tier",
+    category: "University Route",
+    focus: "General Management & Academic Skills",
+    why: "Bypasses school A/Ls entirely. A 1-year foundation gives you direct entry to Year 1 of a UK, Australian, or local Bachelor's degree."
+  },
+  {
+    name: "ABE UK",
+    full: "Association of Business Executives",
+    category: "Global Professional",
+    focus: "Corporate Strategy & Entrepreneurship",
+    why: "Highly modular and practical. Completing up to Level 5 lets you skip directly into the final year (Top-up) of a Business degree."
+  },
+  {
+    name: "CIM UK",
+    full: "Chartered Institute of Marketing",
+    category: "Global Chartered",
+    focus: "Strategy, Branding & Digital Marketing",
+    why: "The gold standard for marketing. You can start the foundational tier right after O/Ls to build an international marketing career early."
+  },
+  {
+    name: "SLIM",
+    full: "Sri Lanka Institute of Marketing",
+    category: "Local Professional",
+    focus: "Practical Sales & Marketing Strategy",
+    why: "Very popular and budget-friendly in Sri Lanka. Starting with the Preliminary Certificate (PCM) progresses rapidly to a Postgraduate Diploma."
+  },
+  {
+    name: "CIPM",
+    full: "Chartered Institute of Personnel Management",
+    category: "Local Chartered",
+    focus: "Human Resource Management & Labor Law",
+    why: "The definitive pathway if you want to become an HR professional in Sri Lanka. You can enter the Foundation course right after O/Ls."
+  },
+  {
+    name: "NIBM Foundation & Diplomas",
+    full: "National Institute of Business Management",
+    category: "State-owned Institute",
+    focus: "Business Admin & Operations",
+    why: "Highly structured, stable local pathway that maps directly into final-year degrees with overseas partner universities like Coventry (UK)."
+  }
+];
+
+function getOriginClass(category) {
+  const cat = category.toLowerCase();
+  if (cat.includes('global') && cat.includes('chartered')) return 'chartered';
+  if (cat.includes('global') || cat.includes('academic') || cat.includes('university') || cat.includes('uk') || cat.includes('btec') || cat.includes('affiliated')) return 'global';
+  if (cat.includes('local') && cat.includes('chartered')) return 'chartered';
+  if (cat.includes('local') || cat.includes('state') || cat.includes('government') || cat.includes('institute') || cat.includes('ucsc') || cat.includes('ugc') || cat.includes('academy') || cat.includes('body')) return 'local';
+  return 'local';
+}
+
+function renderBizList() {
+  const el = document.getElementById('bizList');
+  el.innerHTML = bizData.map((q, i) => {
+    const originClass = getOriginClass(q.category);
+    return `
+      <div class="ql-item" style="animation-delay:${i*0.07}s">
+        <button class="ql-header" onclick="toggleBiz(${i})">
+          <div class="ql-left">
+            <span class="ql-name">${q.name}</span>
+            <span class="ql-full">${q.full}</span>
+          </div>
+          <div class="ql-right">
+            <span class="ql-origin ${originClass}">${q.category}</span>
+            <span class="ql-chevron" id="bizchev-${i}">▾</span>
+          </div>
+        </button>
+        <div class="ql-body" id="bizbody-${i}">
+          <div class="ql-inner">
+            <div>
+              <div class="ql-cell-label">Primary Focus Area</div>
+              <div class="ql-cell-val">${q.focus}</div>
+            </div>
+            <div>
+              <div class="ql-cell-label">Why it's great after O/L</div>
+              <div class="ql-cell-val">${q.why}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleBiz(i) {
+  const body = document.getElementById(`bizbody-${i}`);
+  const chev = document.getElementById(`bizchev-${i}`);
+  const open = body.classList.toggle('open');
+  chev.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+const itcData = [
+  {
+    name: "UCSC FIT",
+    full: "Foundation in Information Technology (UCSC)",
+    category: "Local Government (UCSC)",
+    focus: "ICT Applications, Math & English",
+    why: "The most budget-friendly option. Passing FIT gives you direct admission into the prestigious Colombo University External BIT degree."
+  },
+  {
+    name: "NIBM Foundation",
+    full: "Foundation for Bachelor's Degree",
+    category: "Local State-Owned",
+    focus: "MIS, Digital Tech & Accounting",
+    why: "Highly structured program bridging core bookkeeping, statistics, and business computing modules."
+  },
+  {
+    name: "IIT Foundation",
+    full: "Foundation Programme in Computing",
+    category: "Private / UK Affiliated",
+    focus: "Business Analytics & Computing",
+    why: "Direct fast-track route into premium UK university degrees (University of Westminster) hosted in Sri Lanka."
+  },
+  {
+    name: "SLIIT Foundation",
+    full: "Foundation in IT / Business",
+    category: "Private / UGC Approved",
+    focus: "IT Systems & Business Data Analytics",
+    why: "Provides a highly recognized, stable foundation that lets you specialize in corporate tech structures early."
+  },
+  {
+    name: "BCAS Foundation",
+    full: "Foundation in Business & IT",
+    category: "Private / Pearson BTEC",
+    focus: "Programming & Digital Marketing",
+    why: "Features a distinct dual-semester layout allowing you to mix data analytics with global market concepts."
+  }
+];
+
+function renderItcList() {
+  const el = document.getElementById('itcList');
+  el.innerHTML = itcData.map((q, i) => {
+    const originClass = getOriginClass(q.category);
+    return `
+      <div class="ql-item" style="animation-delay:${i*0.07}s">
+        <button class="ql-header" onclick="toggleItc(${i})">
+          <div class="ql-left">
+            <span class="ql-name">${q.name}</span>
+            <span class="ql-full">${q.full}</span>
+          </div>
+          <div class="ql-right">
+            <span class="ql-origin ${originClass}">${q.category}</span>
+            <span class="ql-chevron" id="itcchev-${i}">▾</span>
+          </div>
+        </button>
+        <div class="ql-body" id="itcbody-${i}">
+          <div class="ql-inner">
+            <div>
+              <div class="ql-cell-label">Focus Area</div>
+              <div class="ql-cell-val">${q.focus}</div>
+            </div>
+            <div>
+              <div class="ql-cell-label">Why it's great after O/L</div>
+              <div class="ql-cell-val">${q.why}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function goHome() {
+  showPage(user ? 'dashboard' : 'home');
+}
+
+function toggleItc(i) {
+  const body = document.getElementById(`itcbody-${i}`);
+  const chev = document.getElementById(`itcchev-${i}`);
+  const open = body.classList.toggle('open');
+  chev.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+const boData = [
+  {
+    name: "IBSL Foundations",
+    full: "Institute of Bankers of Sri Lanka",
+    category: "Local Statutory Body",
+    focus: "Commercial Banking & Financial Systems",
+    why: "The most recognized gateway to local retail banking. You can apply for executive trainee roles early."
+  },
+  {
+    name: "AAP Secretarial Diploma",
+    full: "Academy for Administrative Professionals",
+    category: "Local Professional",
+    focus: "Office Administration & Business English",
+    why: "A highly practical 6-month course that equips you with executive secretary and workplace management skills."
+  },
+  {
+    name: "ICCSSL Foundation",
+    full: "Institute of Chartered Corporate Secretaries",
+    category: "Professional Body",
+    focus: "Company Secretarial Practices & Law",
+    why: "A unique 6-month online path that lays the groundwork for becoming a certified corporate secretary."
+  },
+  {
+    name: "NIBM Foundation in Business",
+    full: "School of Business",
+    category: "State-Owned Academy",
+    focus: "Office Productivity & Management Fundamentals",
+    why: "Seamlessly bridges O/L students into advanced diplomas in Digital Banking or Human Resources."
+  },
+  {
+    name: "LCCI Executive Secretary Diploma",
+    full: "Pearson / UK",
+    category: "Global (UK-affiliated)",
+    focus: "Business Correspondence & Practical ICT",
+    why: "Globally recognized qualification combining advanced office IT skills with administrative management."
+  }
+];
+
+function renderBoList() {
+  const el = document.getElementById('boList');
+  el.innerHTML = boData.map((q, i) => {
+    const originClass = getOriginClass(q.category);
+    return `
+      <div class="ql-item" style="animation-delay:${i*0.07}s">
+        <button class="ql-header" onclick="toggleBo(${i})">
+          <div class="ql-left">
+            <span class="ql-name">${q.name}</span>
+            <span class="ql-full">${q.full}</span>
+          </div>
+          <div class="ql-right">
+            <span class="ql-origin ${originClass}">${q.category}</span>
+            <span class="ql-chevron" id="bochev-${i}">▾</span>
+          </div>
+        </button>
+        <div class="ql-body" id="bobody-${i}">
+          <div class="ql-inner">
+            <div>
+              <div class="ql-cell-label">Focus Area</div>
+              <div class="ql-cell-val">${q.focus}</div>
+            </div>
+            <div>
+              <div class="ql-cell-label">Why it's great after O/L</div>
+              <div class="ql-cell-val">${q.why}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleBo(i) {
+  const body = document.getElementById(`bobody-${i}`);
+  const chev = document.getElementById(`bochev-${i}`);
+  const open = body.classList.toggle('open');
+  chev.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+function openDetail(type, id) {
+  const d = type === "ol" ? olData[id] : alData[id];
+  document.getElementById("detailBox").innerHTML = `
+    <div class="di-emoji">${d.emoji}</div>
+    <h2>${d.title}</h2>
+    <p class="di-desc">${d.desc}</p>
+    <div class="di-grid">
+      <div class="di-block">
+        <div class="di-label">✦ Why choose this</div>
+        <div class="di-val">${d.cause}</div>
+      </div>
+      <div class="di-block">
+        <div class="di-label">✦ Key benefits</div>
+        <div class="di-val">${d.benefit}</div>
+      </div>
+    </div>
+  `;
+  showPage("detail");
+}
+
+function showPage(page) {
+  const cur = document.querySelector("section:not(.hidden)");
+
+  if (page === "back") {
+    page = lastPage || "home";
+  } else {
+    if (cur && cur.id !== "detail") lastPage = cur.id;
+  }
+
+  document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+
+  document.getElementById(page).classList.remove("hidden");
+  if (page === "ol") renderCards(olData, "olGrid");
+  if (page === "al") renderCards(alData, "alGrid");
+  if (page === "commerce-af") renderAfList();
+  if (page === "commerce-biz") renderBizList();
+  if (page === "commerce-itc") renderItcList();
+  if (page === "commerce-bo") renderBoList();
+  if (page === "dashboard") loadDashboard();
+  updateAuth();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function login() {
+  const name  = document.getElementById("uname").value.trim() || "Student";
+  const email = document.getElementById("uemail").value.trim();
+  if (!email) { document.getElementById("uemail").focus(); return; }
+  user = { name, email };
+  localStorage.setItem("cpf_user", JSON.stringify(user));
+  showPage("dashboard");
+}
+
+function logout() {
+  localStorage.removeItem("cpf_user");
+  user = null;
+  showPage("home");
+}
+
+// Ensure the profile page matches display styling beautifully
+function loadDashboard() {
+  const initials = user.name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0,2);
+  document.getElementById("userBox").innerHTML = `
+    <div class="profile-card">
+      <div class="avatar">${initials}</div>
+      <div class="pi">
+        <h3>${user.name}</h3>
+        <p>${user.email}</p>
+      </div>
+    </div>
+  `;
+}
+
+function updateAuth() {
+  document.getElementById("authArea").innerHTML = user
+    ? `<button class="btn btn-outline" onclick="showPage('dashboard')">Profile</button>
+       <button class="btn btn-outline" onclick="logout()">Sign out</button>`
+    : `<button class="btn btn-outline" onclick="showPage('login')">Login</button>
+       <button class="btn btn-solid"   onclick="showPage('login')">Sign Up</button>`;
+}
+
+updateAuth();
+showPage(user ? "dashboard" : "home");
+</script>
+</body>
+</html>
+
+```
